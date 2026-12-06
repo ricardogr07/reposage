@@ -11,7 +11,10 @@ ENV UV_LINK_MODE=copy \
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ src/
 
-RUN uv sync --frozen --no-dev --extra server --extra observability --extra audit
+# observability is an optional extra, not installed in the shipped image.
+# server no longer depends on it transitively (pyproject.toml); the
+# observe() context manager degrades to a no-op when opentelemetry is absent.
+RUN uv sync --frozen --no-dev --extra server --extra audit
 
 # Stage 2: minimal runtime image
 FROM python:3.12-slim

@@ -55,7 +55,6 @@ server = [
   "mcp[cli]>=1.0",
   "starlette>=0.37",
   "uvicorn>=0.30",
-  "reposage[observability]",
 ]
 
 [project.scripts]
