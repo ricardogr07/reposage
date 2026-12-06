@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in real values. backend.hcl is gitignored,
+# never commit real values. Used as: terraform init -backend-config=backend.hcl
+resource_group_name = "your-terraform-state-rg"
+storage_account_name = "yourstatestorageaccount"
+container_name       = "tfstate"
+key                  = "reposage.tfstate"
