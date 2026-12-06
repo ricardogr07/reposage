@@ -35,3 +35,9 @@ variable "openai_api_key" {
   default     = ""
   sensitive   = true
 }
+
+variable "alert_email_address" {
+  description = "Optional email for the restart-count alert. Empty string disables alerting."
+  type        = string
+  default     = ""
+}
