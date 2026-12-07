@@ -13,6 +13,11 @@ locals {
     "anthropic-api-key" = "ANTHROPIC_API_KEY"
     "openai-api-key"    = "OPENAI_API_KEY"
   }
+
+  container_app_name = "reposage-server"
+  # The environment's default_domain is known before the Container App itself,
+  # so this avoids a circular reference while matching the app's real public FQDN.
+  allowed_host = "${local.container_app_name}.${azurerm_container_app_environment.this.default_domain}"
 }
 
 resource "azurerm_log_analytics_workspace" "this" {
@@ -31,7 +36,7 @@ resource "azurerm_container_app_environment" "this" {
 }
 
 resource "azurerm_container_app" "server" {
-  name                         = "reposage-server"
+  name                         = local.container_app_name
   container_app_environment_id = azurerm_container_app_environment.this.id
   resource_group_name          = data.azurerm_resource_group.main.name
   revision_mode                = "Single"
@@ -62,6 +67,11 @@ resource "azurerm_container_app" "server" {
       image  = "ghcr.io/ricardogr07/reposage-server:${var.image_tag}"
       cpu    = 0.25
       memory = "0.5Gi"
+
+      env {
+        name  = "REPOSAGE_ALLOWED_HOST"
+        value = local.allowed_host
+      }
 
       dynamic "env" {
         for_each = local.secrets

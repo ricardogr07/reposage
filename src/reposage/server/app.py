@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 
 try:
     from mcp.server.fastmcp import FastMCP
+    from mcp.server.transport_security import TransportSecuritySettings
     from starlette.requests import Request
     from starlette.responses import JSONResponse
     from starlette.routing import Route
@@ -53,7 +54,23 @@ def create_mcp_app() -> Starlette:
     A new FastMCP instance is created on each call so the app can be safely
     used in tests (FastMCP's session manager cannot be restarted after shutdown).
     """
-    mcp = FastMCP("reposage", stateless_http=True)
+    # FastMCP's default host "127.0.0.1" auto-enables DNS-rebinding protection
+    # locked to localhost, which rejects any real Host header (e.g. an Azure
+    # Container Apps FQDN). REPOSAGE_ALLOWED_HOST allowlists the real public
+    # host while keeping the protection on; unset, behavior is unchanged.
+    allowed_host = os.environ.get("REPOSAGE_ALLOWED_HOST")
+    transport_security = None
+    if allowed_host:
+        transport_security = TransportSecuritySettings(
+            enable_dns_rebinding_protection=True,
+            allowed_hosts=[allowed_host],
+            allowed_origins=[f"https://{allowed_host}"],
+        )
+    mcp = FastMCP(
+        "reposage",
+        stateless_http=True,
+        transport_security=transport_security,
+    )
 
     @mcp.tool()
     async def audit_repository(
