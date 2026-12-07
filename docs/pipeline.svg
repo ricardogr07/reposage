@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" role="img" aria-labelledby="title desc">
+<title id="title">RepoSage pipeline</title><desc id="desc">Repository to deterministic analysis to report, with optional AI enrichment.</desc>
+<rect width="800" height="200" rx="16" fill="#f4f7fb"/><g font-family="sans-serif" font-size="18" text-anchor="middle" fill="#152a45">
+<g fill="#dbeafe" stroke="#315b91" stroke-width="2"><rect x="20" y="55" width="155" height="60" rx="10"/><rect x="225" y="55" width="155" height="60" rx="10"/><rect x="430" y="55" width="155" height="60" rx="10"/><rect x="625" y="125" width="155" height="55" rx="10"/></g>
+<g fill="none" stroke="#315b91" stroke-width="3"><path d="M175 85h50m155 0h50m155 0h115v40"/><path d="M380 85h322v40" stroke-dasharray="6 5"/></g>
+<text x="97" y="91">Repository</text><text x="302" y="80">Scan &amp;</text><text x="302" y="102">analysis</text><text x="507" y="91">Report</text><text x="702" y="149">Optional AI</text><text x="702" y="170">enrichment</text></g></svg>
