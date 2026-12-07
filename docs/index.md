@@ -5,8 +5,7 @@ technical audit of a codebase. Static extraction comes first: no API calls,
 no network, no runtime dependencies unless you explicitly ask for AI
 enrichment.
 
-[:fontawesome-brands-github: GitHub repository](https://github.com/ricardogr07/reposage){ .md-button }
-[:fontawesome-brands-python: PyPI package](https://pypi.org/project/reposage/){ .md-button }
+[GitHub repository](https://github.com/ricardogr07/reposage) · [PyPI package](https://pypi.org/project/reposage/)
 
 ## What it does
 

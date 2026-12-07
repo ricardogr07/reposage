@@ -6,8 +6,7 @@ extracción estática va primero: sin llamadas a APIs, sin red, sin
 dependencias en tiempo de ejecución salvo que pidas explícitamente
 enriquecimiento con IA.
 
-[:fontawesome-brands-github: Repositorio en GitHub](https://github.com/ricardogr07/reposage){ .md-button }
-[:fontawesome-brands-python: Paquete en PyPI](https://pypi.org/project/reposage/){ .md-button }
+[Repositorio en GitHub](https://github.com/ricardogr07/reposage) · [Paquete en PyPI](https://pypi.org/project/reposage/)
 
 ## Qué hace
 
