@@ -67,6 +67,21 @@ for the human-readable Markdown report. Pass `--output FILE` to write to a file
 instead of stdout. Pass `--enrich` to add AI-generated module roles, debt items,
 and top-5 improvements (requires `reposage[ai]` and `ANTHROPIC_API_KEY`).
 
+`report` also supports three optional extras, each a separate flag so the base
+scan stays dependency-free unless you ask for them:
+
+```bash
+# Agent-actionable brief, e.g. for AGENTS.md or CLAUDE.md
+reposage report PATH --agent-file AGENTS.md
+
+# Security and quality tool integrations (pip-audit, bandit, ruff, npm audit, eslint)
+# Each tool must already be installed; missing ones are skipped, not errors.
+reposage report PATH --security
+
+# Python public API surface and breaking-change detection
+reposage report PATH --api-surface
+```
+
 ## Six Standards audit
 
 Alongside the descriptive `report`, RepoSage has a second, opinionated mode:

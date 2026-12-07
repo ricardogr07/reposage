@@ -56,6 +56,11 @@ server = [
   "starlette>=0.37",
   "uvicorn>=0.30",
 ]
+docs = [
+  "mkdocs>=1.6",
+  "mkdocs-material>=9.5",
+  "mkdocs-static-i18n>=1.2",
+]
 
 [project.scripts]
 reposage = "reposage.cli:main"
