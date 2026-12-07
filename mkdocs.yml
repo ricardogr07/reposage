@@ -1,0 +1,25 @@
+site_name: RepoSage
+site_description: Deterministic repository audits, bilingual docs (EN/ES).
+docs_dir: docs
+nav:
+  - Home: index.md
+theme:
+  name: material
+plugins:
+  - search
+  - i18n:
+      docs_structure: suffix
+      fallback_to_default: true
+      languages:
+        - locale: en
+          default: true
+          name: English
+          build: true
+        - locale: es
+          name: Español
+          build: true
+exclude_docs: |
+  agents.md
+  architecture.md
+  development.md
+  plans/

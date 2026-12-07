@@ -222,5 +222,29 @@ never make real API calls and run without credentials.
 4. Calls `pipeline.build_audit_report()` then optionally `enrich_report()`.
 5. Cleans up the temp clone on exit.
 
+It exposes two tools: `audit_repository` (the descriptive Markdown/JSON report)
+and `audit_standards` (the Six Standards grade card). Both clone the repo fresh
+per call and clean up the temp directory on exit.
+
 The server is a stateless FastMCP HTTP app (`stateless_http=True`), safe for
-horizontal scaling. The Kubernetes deployment runs 2 replicas with HPA up to 10.
+horizontal scaling.
+
+---
+
+## Deployment (optional)
+
+The server mode has an optional deploy path to Azure Container Apps, entirely
+separate from the normal CLI use case (`pip install reposage`). Most users
+never need this: it exists so the MCP server can run as a long-lived remote
+endpoint instead of a local process.
+
+- `terraform/` provisions a Container App Environment, Log Analytics, and a
+  scale-to-zero Container App (`min_replicas = 0`, `max_replicas = 1`).
+- `.github/workflows/deploy.yml` builds the image, pushes it to GHCR, and
+  updates the Container App via Azure OIDC (`workflow_dispatch` only).
+- `REPOSAGE_ALLOWED_HOST` must be set to the deployed FQDN; FastMCP's
+  DNS-rebinding protection otherwise rejects any Host header that isn't
+  `localhost`.
+
+See [`terraform/backend.hcl.example`](../terraform/backend.hcl.example) for
+backend setup and `terraform/variables.tf` for the full variable list.
