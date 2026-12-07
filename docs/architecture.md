@@ -57,6 +57,8 @@ src/reposage/
 
 ## Data Flow
 
+![Repository scan and analysis produce a report, optionally enriched with AI.](pipeline.svg)
+
 ```
 Input: filesystem path (CLI / MCP tool)
           │
@@ -213,18 +215,17 @@ never make real API calls and run without credentials.
 
 ## MCP Server
 
-`reposage.server.app` exposes one MCP tool: `audit_repository`. It:
+`reposage.server.app` exposes two MCP tools: `audit_repository` (the
+descriptive Markdown/JSON report) and `audit_standards` (the Six Standards
+grade card). Each call:
 
 1. Validates the HTTPS URL (rejects embedded credentials, non-https schemes).
 2. Resolves the auth token: `token` parameter → `GITHUB_TOKEN` env var → `None`.
 3. Clones the repo with `git -c http.extraheader=Authorization: Basic <b64>` (token
-   never embedded in the URL).
-4. Calls `pipeline.build_audit_report()` then optionally `enrich_report()`.
+   never embedded in the URL) into a fresh temp directory.
+4. Calls `pipeline.build_audit_report()` or `standards.pipeline.build_standards_report()`,
+   then optionally `enrich_report()` for `audit_repository`.
 5. Cleans up the temp clone on exit.
-
-It exposes two tools: `audit_repository` (the descriptive Markdown/JSON report)
-and `audit_standards` (the Six Standards grade card). Both clone the repo fresh
-per call and clean up the temp directory on exit.
 
 The server is a stateless FastMCP HTTP app (`stateless_http=True`), safe for
 horizontal scaling.
@@ -246,5 +247,6 @@ endpoint instead of a local process.
   DNS-rebinding protection otherwise rejects any Host header that isn't
   `localhost`.
 
-See [`terraform/backend.hcl.example`](../terraform/backend.hcl.example) for
-backend setup and `terraform/variables.tf` for the full variable list.
+See [`terraform/backend.hcl.example`](https://github.com/ricardogr07/reposage/blob/main/terraform/backend.hcl.example)
+for backend setup and [`terraform/variables.tf`](https://github.com/ricardogr07/reposage/blob/main/terraform/variables.tf)
+for the full variable list.

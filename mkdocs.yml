@@ -1,8 +1,12 @@
 site_name: RepoSage
+site_url: https://ricardogr07.github.io/reposage/
 site_description: Deterministic repository audits, bilingual docs (EN/ES).
 docs_dir: docs
 nav:
   - Home: index.md
+  - Quickstart: quickstart.md
+  - Use Cases: use-cases.md
+  - Architecture: architecture.md
 theme:
   name: material
 plugins:
@@ -18,8 +22,12 @@ plugins:
         - locale: es
           name: Español
           build: true
+          nav_translations:
+            Home: Inicio
+            Quickstart: Inicio Rápido
+            Use Cases: Casos de Uso
+            Architecture: Arquitectura
 exclude_docs: |
   agents.md
-  architecture.md
   development.md
   plans/
