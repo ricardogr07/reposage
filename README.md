@@ -1,5 +1,7 @@
 # RepoSage
 
+[PyPI](https://pypi.org/project/reposage/) · [Documentation / Documentación](https://ricardogr07.github.io/reposage/) · [GitHub Action](https://github.com/marketplace/actions/reposage-audit)
+
 RepoSage is an AI-assisted repository analysis tool that produces a structured
 technical audit of a codebase.
 
@@ -7,6 +9,16 @@ The emphasis is deterministic repo intelligence first, not an ungrounded
 "chat with your repo" experience. The MVP scans a local repository, extracts
 static signals engineers already care about, and turns those signals into a
 Markdown or JSON audit report.
+
+## Technology
+
+- **Core:** Python 3.12+ and the standard library; no required runtime dependencies.
+- **Optional AI:** Anthropic and OpenAI SDKs.
+- **Server:** MCP, Starlette, Uvicorn and HTTPX.
+- **Observability:** OpenTelemetry SDK and OTLP exporter (optional).
+- **Distribution and automation:** PyPI, Hatchling, GitHub Actions, Docker and Azure Container Apps with Terraform.
+- **Documentation:** MkDocs, Material for MkDocs and mkdocs-static-i18n; hosted on GitHub Pages.
+- **Development:** uv, tox, pytest, pytest-cov, Ruff and mypy.
 
 ## Current MVP scope
 
